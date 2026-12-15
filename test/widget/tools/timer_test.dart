@@ -16,7 +16,7 @@ Widget _wrapWithServices(Widget child) {
 void main() {
   group('TimerScreen', () {
     testWidgets('timer tool is reachable from Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 
@@ -27,7 +27,7 @@ void main() {
     });
 
     testWidgets('config view shows simple and interval mode options',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -36,7 +36,7 @@ void main() {
     });
 
     testWidgets('simple mode shows one duration control',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -47,7 +47,7 @@ void main() {
     });
 
     testWidgets('interval mode shows work and rest duration controls',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -60,7 +60,7 @@ void main() {
     });
 
     testWidgets('start button transitions to running view',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -71,7 +71,7 @@ void main() {
     });
 
     testWidgets('duration label uses singular "minute" when value is 1',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -89,7 +89,7 @@ void main() {
     });
 
     testWidgets('duration label uses plural "minutes" when value is above 1',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -101,7 +101,7 @@ void main() {
     });
 
     testWidgets('decrement button semantic label appears exactly once',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 
@@ -112,7 +112,7 @@ void main() {
     });
 
     testWidgets('stop button returns to config view',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const TimerScreen()));
       await tester.pumpAndSettle();
 

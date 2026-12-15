@@ -16,7 +16,7 @@ Widget _wrapWithServices(Widget child) {
 void main() {
   group('EmotionWheelScreen', () {
     testWidgets('emotion wheel is reachable from Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 
@@ -27,7 +27,7 @@ void main() {
     });
 
     testWidgets('core emotion sectors are present — initial state shows placeholder text',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const EmotionWheelScreen()));
       await tester.pumpAndSettle();
 
@@ -38,7 +38,7 @@ void main() {
     });
 
     testWidgets('random picker panel is visible',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const EmotionWheelScreen()));
       await tester.pumpAndSettle();
 
@@ -46,7 +46,7 @@ void main() {
     });
 
     testWidgets('no send to drill action exists',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const EmotionWheelScreen()));
       await tester.pumpAndSettle();
 

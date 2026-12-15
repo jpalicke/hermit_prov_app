@@ -15,7 +15,7 @@ import 'package:hermit_prov_app/features/drills/two_character/two_character_sess
 
 import 'sequenced_prompt_repository.dart';
 
-const _oneCategory = [PromptCategory.objects];
+const List<PromptCategory> _oneCategory = [PromptCategory.objects];
 
 Widget _host(Widget screen) =>
     AppServices.withInMemory(child: MaterialApp(home: screen));

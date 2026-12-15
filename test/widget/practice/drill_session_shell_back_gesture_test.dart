@@ -35,7 +35,7 @@ Widget _wrap({
 void main() {
   group('DrillSessionShell back-gesture protection', () {
     testWidgets('idle state: back gesture exits without dialog',
-        (WidgetTester tester) async {
+        (tester) async {
       final controller = _makeController();
       var exited = false;
       final navKey = GlobalKey<NavigatorState>();
@@ -56,7 +56,7 @@ void main() {
     });
 
     testWidgets('running state: back gesture shows confirm dialog',
-        (WidgetTester tester) async {
+        (tester) async {
       final controller = _makeController();
       final navKey = GlobalKey<NavigatorState>();
 
@@ -78,7 +78,7 @@ void main() {
     });
 
     testWidgets('running state: confirming leave calls onSessionEnd',
-        (WidgetTester tester) async {
+        (tester) async {
       final controller = _makeController();
       var exited = false;
       final navKey = GlobalKey<NavigatorState>();
@@ -104,7 +104,7 @@ void main() {
     });
 
     testWidgets('running state: cancelling leave keeps session running',
-        (WidgetTester tester) async {
+        (tester) async {
       final controller = _makeController();
       var exited = false;
       final navKey = GlobalKey<NavigatorState>();
@@ -131,7 +131,7 @@ void main() {
     });
 
     testWidgets('paused state: back gesture shows confirm dialog',
-        (WidgetTester tester) async {
+        (tester) async {
       final controller = _makeController();
       final navKey = GlobalKey<NavigatorState>();
 

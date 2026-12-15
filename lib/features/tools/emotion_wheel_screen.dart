@@ -99,7 +99,7 @@ List<_Segment> _buildSegments() {
 }
 
 // Computed once per state lifecycle to survive hot reload.
-final _kFlatEmotions = buildFlatEmotionList();
+final List<EmotionEntry> _kFlatEmotions = buildFlatEmotionList();
 
 // ── CustomPainter ─────────────────────────────────────────────────────────────
 

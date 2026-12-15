@@ -10,7 +10,7 @@ import 'package:hermit_prov_app/ui/navigation/bottom_nav_shell.dart';
 void main() {
   group('AppServices DI wiring', () {
     testWidgets('app launches cleanly when wrapped with AppServices.withInMemory',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(
         AppServices.withInMemory(child: const HermitProvApp()),
       );
@@ -18,7 +18,7 @@ void main() {
     });
 
     testWidgets('AppServices.of is accessible from a widget in the tree',
-        (WidgetTester tester) async {
+        (tester) async {
       AppServices? captured;
 
       await tester.pumpWidget(

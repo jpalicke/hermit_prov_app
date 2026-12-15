@@ -70,7 +70,7 @@ Future<void> _setTallViewport(WidgetTester tester) async {
 void main() {
   group('HistoryScreen', () {
     testWidgets('stats count every session, not only the most recent 20',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       // 25 sessions on 25 consecutive days, 5 minutes each.
@@ -97,7 +97,7 @@ void main() {
     });
 
     testWidgets('shows empty state message when no sessions exist',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: _wrap(child: const HistoryScreen()),
@@ -112,7 +112,7 @@ void main() {
     });
 
     testWidgets('shows stats section with Sessions label when sessions exist',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(
@@ -130,7 +130,7 @@ void main() {
     });
 
     testWidgets('shows Total Time stat when sessions exist',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(
@@ -148,7 +148,7 @@ void main() {
     });
 
     testWidgets('shows Total Time in seconds when total is under one minute',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(
@@ -170,7 +170,7 @@ void main() {
     });
 
     testWidgets('shows Recent Sessions section header when sessions exist',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(
@@ -188,7 +188,7 @@ void main() {
     });
 
     testWidgets('does not show delete controls for individual sessions',
-        (WidgetTester tester) async {
+        (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(
@@ -208,7 +208,7 @@ void main() {
       expect(find.byType(Dismissible), findsNothing);
     });
 
-    testWidgets('shows drill name in session list', (WidgetTester tester) async {
+    testWidgets('shows drill name in session list', (tester) async {
       await _setTallViewport(tester);
       final repo = InMemoryPracticeHistoryRepository();
       await repo.addSession(

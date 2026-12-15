@@ -70,7 +70,7 @@ void main() {
   // ── Test 1: Suggestion bank screen reachable from Tools screen ──────────────
   group('navigation', () {
     testWidgets('Suggestion bank screen is reachable from Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 
@@ -86,7 +86,7 @@ void main() {
   // ── Test 2: Valid custom prompt can be added ────────────────────────────────
   group('add', () {
     testWidgets('valid custom prompt can be added and appears in the list',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const CustomPromptsScreen()));
       await tester.pumpAndSettle();
 
@@ -107,7 +107,7 @@ void main() {
 
   // ── Test 3: Custom prompt can be edited ────────────────────────────────────
   group('edit', () {
-    testWidgets('custom prompt can be edited', (WidgetTester tester) async {
+    testWidgets('custom prompt can be edited', (tester) async {
       final repo = InMemoryPromptRepository();
       await repo.addCustomPrompt(CustomPrompt(
         id: 'test-edit-1',
@@ -142,7 +142,7 @@ void main() {
   // ── Test 4: Custom prompt can be deleted ───────────────────────────────────
   group('delete', () {
     testWidgets('custom prompt can be deleted with confirmation',
-        (WidgetTester tester) async {
+        (tester) async {
       final repo = InMemoryPromptRepository();
       await repo.addCustomPrompt(CustomPrompt(
         id: 'test-del-1',
@@ -178,7 +178,7 @@ void main() {
   // ── Test 5: Blocked prompt shows generic error ─────────────────────────────
   group('validation', () {
     testWidgets('blocked prompt shows error message and is not listed',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const CustomPromptsScreen()));
       await tester.pumpAndSettle();
 
@@ -205,7 +205,7 @@ void main() {
   // ── Test 6: Built-in prompts are not shown as editable ────────────────────
   group('built-in prompts', () {
     testWidgets('built-in prompts are not shown in the custom prompts screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const CustomPromptsScreen()));
       await tester.pumpAndSettle();
 
@@ -220,7 +220,7 @@ void main() {
   group('error state', () {
     testWidgets(
         'shows error message and retry button when _loadPrompts throws',
-        (WidgetTester tester) async {
+        (tester) async {
       final repo = _ThrowingPromptRepository();
       await tester.pumpWidget(
           _wrapWithServices(const CustomPromptsScreen(), repo: repo));
@@ -238,7 +238,7 @@ void main() {
 
     testWidgets(
         'tapping retry re-invokes _loadPrompts and shows list on recovery',
-        (WidgetTester tester) async {
+        (tester) async {
       final repo = _ThrowingPromptRepository();
       await repo.addCustomPrompt(CustomPrompt(
         id: 'retry-test-1',
@@ -275,7 +275,7 @@ void main() {
 
     testWidgets(
         'error state appears when reload after mutation throws',
-        (WidgetTester tester) async {
+        (tester) async {
       final repo = _ThrowingPromptRepository()..shouldThrow = false;
 
       await tester.pumpWidget(
@@ -305,7 +305,7 @@ void main() {
   group('initialization guard', () {
     testWidgets(
         'repo is queried only once even when didChangeDependencies fires again',
-        (WidgetTester tester) async {
+        (tester) async {
       final repo = _CountingPromptRepository();
 
       // First render — standard AppServices (notifyDependents defaults to false).

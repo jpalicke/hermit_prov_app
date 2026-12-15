@@ -32,7 +32,7 @@ void main() {
   // ── Test 3: Tapping New Suggestion displays a prompt ───────────────────────────
   group('prompt generation', () {
     testWidgets('tapping New Suggestion displays a prompt from the word bucket',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -54,7 +54,7 @@ void main() {
   // ── Test 4: Category selection affects the prompt pool ────────────────────
   group('category selection', () {
     testWidgets('selecting only one category restricts the prompt pool',
-        (WidgetTester tester) async {
+        (tester) async {
       // Seed a repo with only one custom prompt in a specific category
       final repo = InMemoryPromptRepository();
       await repo.addCustomPrompt(CustomPrompt(
@@ -81,7 +81,7 @@ void main() {
   group('category chip toggle', () {
     testWidgets(
         'tapping a selected chip deselects it (no isolate behavior)',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -103,7 +103,7 @@ void main() {
 
     testWidgets(
         'tapping an unselected chip selects it',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -123,7 +123,7 @@ void main() {
 
     testWidgets(
         'tapping the sole remaining chip is a no-op — chip stays selected',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -160,7 +160,7 @@ void main() {
 
     testWidgets(
         'deselect-all falls back to objects category, not empty',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -185,7 +185,7 @@ void main() {
   group('new prompt button state', () {
     testWidgets(
         'New Suggestion button stays enabled after deselect-all because fallback prevents empty selection',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -201,7 +201,7 @@ void main() {
 
     testWidgets(
         'New Suggestion button is enabled when at least one category is selected',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -216,7 +216,7 @@ void main() {
   // ── Test 5: Auto-advance timer is cancelled when leaving the screen ────────
   group('auto-advance', () {
     testWidgets('auto-advance toggle is present on the screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const PromptGeneratorScreen()));
       await tester.pumpAndSettle();
 
@@ -226,7 +226,7 @@ void main() {
 
     testWidgets(
         'auto-advance timer is cancelled when navigating away (dispose)',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(
         _wrapWithServices(
           Builder(
