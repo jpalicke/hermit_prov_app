@@ -74,12 +74,12 @@ Standalone utilities accessible from the Practice tab's "Tools" card:
 | Flutter | 3.41.x | UI framework |
 | Dart | 3.11.x | Language |
 | Material 3 | — | Design system |
-| Drift | 2.33.x | Type-safe SQLite ORM (generated DAO) |
+| Drift | 2.34.x | Type-safe SQLite ORM (generated DAO) |
 | SharedPreferences | 2.5.x | Light key-value persistence (theme, TTS rate) |
 | flutter_tts | 4.2.x | Text-to-speech for hands-free mode |
 | url_launcher | 6.3.x | Opens links in Privacy/About screen |
-| share_plus | 10.1.x | Shares backup JSON via OS share sheet |
-| file_picker | 8.1.x | Picks backup file for import |
+| share_plus | 13.3.x | Shares backup JSON via OS share sheet |
+| file_picker | 13.4.x | Picks backup file for import |
 | font_awesome_flutter | 11.x | FontAwesome icons |
 
 **No routing package** — navigation is done with direct `Navigator.push` / `MaterialPageRoute` calls.  
