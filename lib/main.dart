@@ -40,5 +40,5 @@ void _handleCrash(Object error, StackTrace stack) {
     appVersion: '1.0.0',
     deviceOs: defaultTargetPlatform.name,
   );
-  CrashReportDialog.show(context, report, services.crashReportService);
+  unawaited(CrashReportDialog.show(context, report, services.crashReportService));
 }

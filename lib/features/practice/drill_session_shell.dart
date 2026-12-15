@@ -277,7 +277,7 @@ class _DrillSessionShellState extends State<DrillSessionShell>
       loggedAt: DateTime.now(),
     );
     // Fire-and-forget: logging is silent, errors are not surfaced to the user.
-    repo.addSession(session);
+    unawaited(repo.addSession(session));
   }
 
   Future<void> _onPopInvoked(bool didPop, Object? result) async {
@@ -312,20 +312,22 @@ class _DrillSessionShellState extends State<DrillSessionShell>
   }
 
   void _showInstructions(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (ctx) {
-        final tt = Theme.of(ctx).textTheme;
-        return SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              widget.instructions!,
-              style: tt.bodyMedium,
+    unawaited(
+      showModalBottomSheet<void>(
+        context: context,
+        builder: (ctx) {
+          final tt = Theme.of(ctx).textTheme;
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                widget.instructions!,
+                style: tt.bodyMedium,
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

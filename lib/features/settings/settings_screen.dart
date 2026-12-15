@@ -1,6 +1,8 @@
 // ABOUTME: Settings screen with sections for appearance, TTS, drill defaults, and data management.
 // ABOUTME: Loads and persists preferences via AppServices repositories.
 
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
@@ -26,7 +28,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_prefs == null) {
-      _loadPreferences();
+      unawaited(_loadPreferences());
     }
   }
 
@@ -262,9 +264,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: const Text('change speaking rate'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const TtsSettingsScreen(),
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TtsSettingsScreen(),
+                  ),
                 ),
               );
             },
@@ -315,9 +319,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: const Text('Data practices, credits, feedback, and donate'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const PrivacyAboutScreen(),
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PrivacyAboutScreen(),
+                  ),
                 ),
               );
             },

@@ -1,6 +1,8 @@
 // ABOUTME: Suggestion bank screen — manage user-created prompts, grouped by category.
 // ABOUTME: Supports add, edit, and delete operations; built-in prompts are never shown here.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/prompts/custom_prompt.dart';
@@ -25,7 +27,7 @@ class _CustomPromptsScreenState extends State<CustomPromptsScreen> {
     super.didChangeDependencies();
     if (!_initialized) {
       _initialized = true;
-      _loadPrompts();
+      unawaited(_loadPrompts());
     }
   }
 
@@ -55,7 +57,7 @@ class _CustomPromptsScreenState extends State<CustomPromptsScreen> {
       _loading = true;
       _error = null;
     });
-    _loadPrompts();
+    unawaited(_loadPrompts());
   }
 
   Future<void> _addPrompt() async {

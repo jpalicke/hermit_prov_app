@@ -1,6 +1,8 @@
 // ABOUTME: Widget tests for the Suggestion Generator screen.
 // ABOUTME: Covers prompt display, category selection, auto-advance toggle, and timer disposal.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
@@ -234,9 +236,11 @@ void main() {
               body: ElevatedButton(
                 key: const Key('open_generator'),
                 onPressed: () {
-                  Navigator.of(context).push(MaterialPageRoute<void>(
-                    builder: (_) => const PromptGeneratorScreen(),
-                  ));
+                  unawaited(
+                    Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) => const PromptGeneratorScreen(),
+                    )),
+                  );
                 },
                 child: const Text('Open'),
               ),

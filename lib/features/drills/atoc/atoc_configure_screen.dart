@@ -1,6 +1,8 @@
 // ABOUTME: Configuration screen for the A-to-C / Bad Idea / Initiation drill.
 // ABOUTME: Lets the user pick one of the four allowed intervals (15/30/45/60s).
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -21,7 +23,7 @@ class _AtoCConfigureScreenState extends State<AtoCConfigureScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_settings == null) {
-      _load();
+      unawaited(_load());
     }
   }
 

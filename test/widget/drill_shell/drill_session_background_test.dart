@@ -49,24 +49,20 @@ Widget _wrap(
 }
 
 Future<void> _background(WidgetTester tester) async {
-  for (final s in [
+  [
     AppLifecycleState.inactive,
     AppLifecycleState.hidden,
     AppLifecycleState.paused,
-  ]) {
-    tester.binding.handleAppLifecycleStateChanged(s);
-  }
+  ].forEach(tester.binding.handleAppLifecycleStateChanged);
   await tester.pump();
 }
 
 Future<void> _foreground(WidgetTester tester) async {
-  for (final s in [
+  [
     AppLifecycleState.hidden,
     AppLifecycleState.inactive,
     AppLifecycleState.resumed,
-  ]) {
-    tester.binding.handleAppLifecycleStateChanged(s);
-  }
+  ].forEach(tester.binding.handleAppLifecycleStateChanged);
   await tester.pump();
 }
 

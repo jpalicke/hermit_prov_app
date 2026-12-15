@@ -64,7 +64,7 @@ class _AtoCSessionScreenState extends State<AtoCSessionScreen> {
     if (_handsFreActive) {
       _policy = HandsFreeAnnouncementPolicy(widget.ttsService!);
     }
-    _initSession();
+    unawaited(_initSession());
   }
 
   Future<void> _initSession() async {
@@ -127,20 +127,22 @@ class _AtoCSessionScreenState extends State<AtoCSessionScreen> {
         (!speaksPrompt || _promptRep == state.loops)) {
       _lastAnnouncedKey = key;
       if (speaksPrompt && _prompt != null) {
-        policy.onSegmentStart(
-          seg.copyWith(promptPayload: _prompt),
-          paused: paused,
+        unawaited(
+          policy.onSegmentStart(
+            seg.copyWith(promptPayload: _prompt),
+            paused: paused,
+          ),
         );
       } else {
-        policy.onSegmentStart(seg, paused: paused);
+        unawaited(policy.onSegmentStart(seg, paused: paused));
       }
     }
 
-    policy.onTick(seg, state.segmentRemaining, paused: paused);
+    unawaited(policy.onTick(seg, state.segmentRemaining, paused: paused));
   }
 
   void _handleStop() {
-    widget.ttsService?.stop();
+    unawaited(widget.ttsService?.stop());
     widget.onSessionEnd();
   }
 
