@@ -142,6 +142,7 @@ void main() {
 
       // Navigate to Tools card on Practice screen (may require scroll).
       await tester.scrollUntilVisible(find.text('Tools'), 100);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Tools'));
       await tester.pumpAndSettle();
 
