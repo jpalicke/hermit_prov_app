@@ -35,11 +35,20 @@ jobs:
 
       - name: Boot iOS simulator
         run: |
-          xcrun simctl boot "iPhone 16" 2>/dev/null || true
-          xcrun simctl bootstatus "iPhone 16" -b
+          # Pick from what is installed: runner images drop older device models.
+          UDID=$(xcrun simctl list devices available --json |
+            jq -r 'first(.devices | to_entries[] | select(.key | contains("SimRuntime.iOS")) | .value[] | select(.name | startswith("iPhone")) | .udid) // empty')
+          if [ -z "$UDID" ]; then
+            echo "ERROR: no iPhone simulator is available" >&2
+            xcrun simctl list devices available >&2
+            exit 1
+          fi
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl list devices booted
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
 
       - name: Run integration tests
-        run: flutter test integration_test/app_test.dart -d "iPhone 16"
+        run: flutter test integration_test/app_test.dart -d "$SIMULATOR_UDID"
 
       - name: Set up signing keychain
         env:
