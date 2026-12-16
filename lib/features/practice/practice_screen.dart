@@ -79,6 +79,17 @@ class PracticeScreen extends StatelessWidget {
         await services.drillSettingsRepository.getSettings(drillId);
     if (!context.mounted) return;
 
+    late final MaterialPageRoute<void> route;
+
+    // Closes the session's own route and anything open over it. A plain pop()
+    // closes only the top route, which can be a sheet or dialog.
+    void endSession() {
+      if (!route.isActive) return;
+      Navigator.of(context)
+        ..popUntil((r) => r == route)
+        ..pop();
+    }
+
     Widget screen;
     switch (drillId) {
       case DrillId.catClock:
@@ -88,7 +99,7 @@ class PracticeScreen extends StatelessWidget {
           promptRepository: services.promptRepository,
           historyRepository: services.practiceHistoryRepository,
           ttsService: services.ttsService,
-          onSessionEnd: () => Navigator.of(context).pop(),
+          onSessionEnd: endSession,
           onConfigure: () => _configureMidSession(context, DrillId.catClock),
         );
       case DrillId.twoCharacterScenes:
@@ -98,7 +109,7 @@ class PracticeScreen extends StatelessWidget {
           promptRepository: services.promptRepository,
           historyRepository: services.practiceHistoryRepository,
           ttsService: services.ttsService,
-          onSessionEnd: () => Navigator.of(context).pop(),
+          onSessionEnd: endSession,
           onConfigure: () => _configureMidSession(context, DrillId.twoCharacterScenes),
         );
       case DrillId.atoC:
@@ -108,7 +119,7 @@ class PracticeScreen extends StatelessWidget {
           promptRepository: services.promptRepository,
           historyRepository: services.practiceHistoryRepository,
           ttsService: services.ttsService,
-          onSessionEnd: () => Navigator.of(context).pop(),
+          onSessionEnd: endSession,
           onConfigure: () => _configureMidSession(context, DrillId.atoC),
         );
       case DrillId.fiveLineGame:
@@ -117,7 +128,7 @@ class PracticeScreen extends StatelessWidget {
           settings: s,
           historyRepository: services.practiceHistoryRepository,
           ttsService: services.ttsService,
-          onSessionEnd: () => Navigator.of(context).pop(),
+          onSessionEnd: endSession,
           onConfigure: () => _configureMidSession(context, DrillId.fiveLineGame),
         );
       case DrillId.characterCreation:
@@ -126,12 +137,13 @@ class PracticeScreen extends StatelessWidget {
           settings: s,
           historyRepository: services.practiceHistoryRepository,
           ttsService: services.ttsService,
-          onSessionEnd: () => Navigator.of(context).pop(),
+          onSessionEnd: endSession,
           onConfigure: () => _configureMidSession(context, DrillId.characterCreation),
         );
     }
     if (!context.mounted) return;
-    unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen)));
+    route = MaterialPageRoute<void>(builder: (_) => screen);
+    unawaited(Navigator.of(context).push(route));
   }
 
   static Widget _configureScreenFor(DrillId drillId) => switch (drillId) {

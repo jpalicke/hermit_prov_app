@@ -319,6 +319,13 @@ After logging:
 - Do not show “Session saved.”
 - Return directly to the drill Start screen.
 
+### Finite Session Completion
+
+When a finite session (Character Creation) runs out:
+
+- Close the session screen and return to Practice, even if the instructions sheet or the "Leave drill?" dialog is open over it. Whatever is open closes with it.
+- Log the session at most once.
+
 ## 13. Timer Display and Progress Indicator
 
 The timer should be shown as large numeric text.
@@ -1457,6 +1464,7 @@ Test:
 - Sessions at/over 30 seconds are logged.
 - Looping drills (Cat/Clock, Two-Character Scenes, A-to-C, Five Line auto-advance) show a new suggestion every rep, not just the first.
 - A session that runs several reps logs its full duration.
+- A finite session that ends under the instructions sheet or the "Leave drill?" dialog closes the session screen and logs once.
 
 ### Character Creation Tests
 
