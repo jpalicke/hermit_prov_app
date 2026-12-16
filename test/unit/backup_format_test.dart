@@ -29,12 +29,12 @@ const _entry = {
   'updatedAt': '2024-02-03T03:04:05.000Z',
   'drillId': 'atoC',
 };
-const _atocSettings = {
+const Map<String, Object> _atocSettings = {
   'interval': 45000,
   'promptCategories': ['events'],
   'handsFreeModeEnabled': true,
 };
-const _prefs = {'themePreference': 'dark', 'ttsSpeakingRate': 1.5};
+const Map<String, Object> _prefs = {'themePreference': 'dark', 'ttsSpeakingRate': 1.5};
 
 void main() {
   late AppServices services;
