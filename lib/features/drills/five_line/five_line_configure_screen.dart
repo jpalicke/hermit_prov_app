@@ -1,6 +1,8 @@
 // ABOUTME: Configuration screen for the Five Line Game drill.
 // ABOUTME: Toggles auto-advance on/off and picks the advance interval.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -22,7 +24,7 @@ class _FiveLineConfigureScreenState extends State<FiveLineConfigureScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_settings == null) {
-      _load();
+      unawaited(_load());
     }
   }
 

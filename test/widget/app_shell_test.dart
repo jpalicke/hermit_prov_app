@@ -11,13 +11,13 @@ Widget _wrapApp() => AppServices.withInMemory(child: const HermitProvApp());
 
 void main() {
   group('App shell', () {
-    testWidgets('app launches', (WidgetTester tester) async {
+    testWidgets('app launches', (tester) async {
       await tester.pumpWidget(_wrapApp());
       expect(find.byType(BottomNavShell), findsOneWidget);
     });
 
     testWidgets('bottom navigation contains Practice, History, and Settings',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       expect(find.byType(BottomNavigationBar), findsOneWidget);
@@ -37,7 +37,7 @@ void main() {
       );
     });
 
-    testWidgets('Practice is the initial tab', (WidgetTester tester) async {
+    testWidgets('Practice is the initial tab', (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       final navBar = tester.widget<BottomNavigationBar>(
@@ -46,7 +46,7 @@ void main() {
       expect(navBar.currentIndex, equals(0));
     });
 
-    testWidgets('History tab is reachable', (WidgetTester tester) async {
+    testWidgets('History tab is reachable', (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       await tester.tap(
@@ -63,7 +63,7 @@ void main() {
       expect(navBar.currentIndex, equals(1));
     });
 
-    testWidgets('Settings tab is reachable', (WidgetTester tester) async {
+    testWidgets('Settings tab is reachable', (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       await tester.tap(

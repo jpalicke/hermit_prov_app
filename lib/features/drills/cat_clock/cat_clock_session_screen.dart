@@ -66,7 +66,7 @@ class _CatClockSessionScreenState extends State<CatClockSessionScreen> {
     if (_handsFreActive) {
       _policy = HandsFreeAnnouncementPolicy(widget.ttsService!);
     }
-    _initSession();
+    unawaited(_initSession());
   }
 
   Future<void> _initSession() async {
@@ -136,21 +136,21 @@ class _CatClockSessionScreenState extends State<CatClockSessionScreen> {
       _lastAnnouncedKey = key;
       // For Cat/Clock speaking segments, speak both prompts.
       if (speaksPrompt && _prompt1 != null && _prompt2 != null) {
-        policy.onSegmentStart(
+        unawaited(policy.onSegmentStart(
           seg.copyWith(promptPayload: '$_prompt1 — $_prompt2'),
           paused: paused,
-        );
+        ));
       } else {
-        policy.onSegmentStart(seg, paused: paused);
+        unawaited(policy.onSegmentStart(seg, paused: paused));
       }
     }
 
     // Timer countdown ticks.
-    policy.onTick(seg, state.segmentRemaining, paused: paused);
+    unawaited(policy.onTick(seg, state.segmentRemaining, paused: paused));
   }
 
   void _handleStop() {
-    widget.ttsService?.stop();
+    unawaited(widget.ttsService?.stop());
     widget.onSessionEnd();
   }
 

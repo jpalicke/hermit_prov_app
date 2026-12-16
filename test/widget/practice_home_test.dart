@@ -36,7 +36,7 @@ void main() {
 
   group('Practice home cards', () {
     testWidgets('all five drill cards and Tools card appear',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
 
       // Use skipOffstage:false because lower cards may be outside the test viewport.
@@ -56,7 +56,7 @@ void main() {
     // ── Navigation: card tap goes directly to session ─────────
 
     testWidgets('tapping Cat/Clock card navigates directly to session shell',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'Cat/Clock');
       await tester.pumpAndSettle(const Duration(seconds: 2));
@@ -67,7 +67,7 @@ void main() {
 
     testWidgets(
         'tapping Character Creation card navigates directly to session shell',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'Character Creation');
       await tester.pumpAndSettle(const Duration(seconds: 2));
@@ -78,7 +78,7 @@ void main() {
 
     testWidgets(
         'tapping Two-Character Scenes card navigates directly to session shell',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'Two-Character Scenes');
       await tester.pumpAndSettle(const Duration(seconds: 2));
@@ -88,7 +88,7 @@ void main() {
     });
 
     testWidgets('tapping A-to-C card navigates directly to session shell',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'A-to-C / Bad Idea / Initiation');
       await tester.pumpAndSettle(const Duration(seconds: 2));
@@ -99,7 +99,7 @@ void main() {
 
     testWidgets(
         'tapping Five Line Scenes card navigates directly to session',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'Five Line Scenes');
       // Five Line defaults to manual mode (no shell), just verify it navigated.
@@ -109,7 +109,7 @@ void main() {
     });
 
     testWidgets('tapping Tools card navigates to the Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tapCard(tester, 'Tools');
       expect(find.byType(ToolsScreen), findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
 
   group('Gear icon on drill cards opens configure screen', () {
     testWidgets('Cat/Clock gear icon opens CatClockConfigureScreen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tester.ensureVisible(
           find.byKey(const Key('drill_card_configure_catClock'),
@@ -135,7 +135,7 @@ void main() {
 
     testWidgets(
         'Character Creation gear icon opens CharacterCreationConfigureScreen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tester.ensureVisible(
           find.byKey(const Key('drill_card_configure_characterCreation'),
@@ -149,7 +149,7 @@ void main() {
 
     testWidgets(
         'Two-Character Scenes gear icon opens TwoCharacterConfigureScreen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tester.ensureVisible(
           find.byKey(const Key('drill_card_configure_twoCharacterScenes'),
@@ -162,7 +162,7 @@ void main() {
     });
 
     testWidgets('A-to-C gear icon opens AtoCConfigureScreen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tester.ensureVisible(
           find.byKey(const Key('drill_card_configure_atoC'),
@@ -174,7 +174,7 @@ void main() {
     });
 
     testWidgets('Five Line Scenes gear icon opens FiveLineConfigureScreen',
-        (WidgetTester tester) async {
+        (tester) async {
       await pumpPracticeHome(tester);
       await tester.ensureVisible(
           find.byKey(const Key('drill_card_configure_fiveLineGame'),

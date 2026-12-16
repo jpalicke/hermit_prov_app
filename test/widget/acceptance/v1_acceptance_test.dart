@@ -478,10 +478,10 @@ void main() {
       expect(find.byType(BottomNavShell), findsOneWidget);
     });
 
-    // Export/Import acceptance test is skipped because it requires file_picker
-    // and share_plus which rely on platform channels that cannot be driven in
-    // widget tests without mocking. Manual QA checklist in docs/MANUAL_QA_CHECKLIST.md
-    // covers export/import validation.
+    // Export/Import is covered by test/widget/settings/settings_export_import_test.dart
+    // with fakes for file_picker and share_plus. The real share sheet and picker
+    // cannot be driven in widget tests, so docs/MANUAL_QA_CHECKLIST.md
+    // covers export/import validation on a device.
 
     // TTS settings screen acceptance test is skipped because FlutterTtsService
     // requires the real TTS platform channel. FakeTtsService is used in all

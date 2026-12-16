@@ -1,6 +1,8 @@
 // ABOUTME: Session screen for the Five Line Scenes drill — manual tap or auto-advance modes.
 // ABOUTME: No line/structure labels are shown; only the prompt and timer when auto-advance is on.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -83,7 +85,7 @@ class _FiveLineSessionScreenState extends State<FiveLineSessionScreen> {
       if (_handsFreeActive) {
         _policy = HandsFreeAnnouncementPolicy(widget.ttsService!);
       }
-      _loadPrompt();
+      unawaited(_loadPrompt());
       if (widget.settings.autoAdvance) {
         _initController();
       }
@@ -135,32 +137,36 @@ class _FiveLineSessionScreenState extends State<FiveLineSessionScreen> {
         !_loading && _prompt != null && _promptRep == state.loops;
     if (_lastAnnouncedKey != key && promptReady) {
       _lastAnnouncedKey = key;
-      policy.onSegmentStart(
-        seg.copyWith(promptPayload: _prompt),
-        paused: paused,
+      unawaited(
+        policy.onSegmentStart(
+          seg.copyWith(promptPayload: _prompt),
+          paused: paused,
+        ),
       );
     }
 
-    policy.onTick(seg, state.segmentRemaining, paused: paused);
+    unawaited(policy.onTick(seg, state.segmentRemaining, paused: paused));
   }
 
   void _handleStop() {
-    widget.ttsService?.stop();
+    unawaited(widget.ttsService?.stop());
     widget.onSessionEnd();
   }
 
   void _showInstructions(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (ctx) {
-        final tt = Theme.of(ctx).textTheme;
-        return SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Text(_instructions, style: tt.bodyMedium),
-          ),
-        );
-      },
+    unawaited(
+      showModalBottomSheet<void>(
+        context: context,
+        builder: (ctx) {
+          final tt = Theme.of(ctx).textTheme;
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Text(_instructions, style: tt.bodyMedium),
+            ),
+          );
+        },
+      ),
     );
   }
 

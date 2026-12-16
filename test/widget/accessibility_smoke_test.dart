@@ -10,14 +10,14 @@ Widget _wrapApp() => AppServices.withInMemory(child: const HermitProvApp());
 
 void main() {
   group('Accessibility smoke tests', () {
-    testWidgets('app launches without exceptions', (WidgetTester tester) async {
+    testWidgets('app launches without exceptions', (tester) async {
       await tester.pumpWidget(_wrapApp());
       // Verify the app rendered without throwing.
       expect(find.byType(BottomNavigationBar), findsOneWidget);
     });
 
     testWidgets('BottomNavigationBar has semantic labels for all 3 tabs',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       final nav = find.byType(BottomNavigationBar);
@@ -39,7 +39,7 @@ void main() {
     });
 
     testWidgets('BottomNavigationBar items carry semantic labels via text',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapApp());
 
       // Verify each BottomNavigationBarItem label text is accessible.

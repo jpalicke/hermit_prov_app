@@ -1,6 +1,8 @@
 // ABOUTME: Configuration screen for the Character Creation drill.
 // ABOUTME: Allows setting character count (2-5), segment duration (60/90/120s), and category.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -23,7 +25,7 @@ class _CharacterCreationConfigureScreenState
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_settings == null) {
-      _load();
+      unawaited(_load());
     }
   }
 

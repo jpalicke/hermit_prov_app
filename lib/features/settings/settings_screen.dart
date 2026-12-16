@@ -1,6 +1,8 @@
 // ABOUTME: Settings screen with sections for appearance, TTS, drill defaults, and data management.
 // ABOUTME: Loads and persists preferences via AppServices repositories.
 
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
@@ -26,7 +28,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_prefs == null) {
-      _loadPreferences();
+      unawaited(_loadPreferences());
     }
   }
 
@@ -112,7 +114,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final fileName = 'hermit_prov_backup_$datePart.json';
 
       final xFile = XFile.fromData(bytes, name: fileName, mimeType: 'application/json');
-      await Share.shareXFiles([xFile], fileNameOverrides: [fileName]);
+      await SharePlus.instance.share(
+        ShareParams(files: [xFile], fileNameOverrides: [fileName]),
+      );
 
       if (mounted) {
         messenger.showSnackBar(
@@ -132,22 +136,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final services = AppServices.of(context);
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
-      if (result == null || result.files.isEmpty) return;
+      if (file == null) return;
 
-      final file = result.files.first;
-      final List<int> bytes;
-      if (file.bytes != null) {
-        bytes = file.bytes!;
-      } else if (file.path != null) {
-        // On desktop/mobile with path access, read via XFile.
-        bytes = await XFile(file.path!).readAsBytes();
-      } else {
-        throw const FormatException('Could not read the selected file.');
-      }
+      final bytes = await file.readAsBytes();
 
       final svc = _makeBackupService();
       final backup = await svc.importFromBytes(bytes);
@@ -269,9 +264,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: const Text('change speaking rate'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const TtsSettingsScreen(),
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TtsSettingsScreen(),
+                  ),
                 ),
               );
             },
@@ -322,9 +319,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: const Text('Data practices, credits, feedback, and donate'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const PrivacyAboutScreen(),
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PrivacyAboutScreen(),
+                  ),
                 ),
               );
             },

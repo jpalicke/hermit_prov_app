@@ -19,7 +19,7 @@ Widget _wrapWithServices(Widget child) {
 void main() {
   group('JournalScreen', () {
     testWidgets('journal is reachable from Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 
@@ -30,7 +30,7 @@ void main() {
     });
 
     testWidgets('empty state shows when no entries',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const JournalScreen()));
       await tester.pumpAndSettle();
 
@@ -42,7 +42,7 @@ void main() {
     });
 
     testWidgets('create entry: tap FAB, enter text, save, entry appears in list',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const JournalScreen()));
       await tester.pumpAndSettle();
 
@@ -63,7 +63,7 @@ void main() {
 
     testWidgets(
         'edit entry: tap existing entry, modify text, save, list shows updated text',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const JournalScreen()));
       await tester.pumpAndSettle();
 
@@ -95,7 +95,7 @@ void main() {
 
     testWidgets(
         'delete entry: tap entry, tap delete, confirm, entry removed from list',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const JournalScreen()));
       await tester.pumpAndSettle();
 
@@ -126,7 +126,7 @@ void main() {
       );
     });
 
-    testWidgets('entries sort newest-first', (WidgetTester tester) async {
+    testWidgets('entries sort newest-first', (tester) async {
       // Pre-seed two entries with distinct dates via the repository.
       // We build the widget tree so we can get AppServices, then seed, then reload.
       late AppServices services;

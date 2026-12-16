@@ -1,6 +1,8 @@
 // ABOUTME: Active session screen for the Character Creation drill.
 // ABOUTME: First pass shows prompt + label; return pass shows label only, no prompt.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/character_creation/character_creation_cycle.dart';
@@ -76,7 +78,7 @@ class _CharacterCreationSessionScreenState
     for (final seg in segments) {
       if (CharacterCreationCycleBuilder.passTypeForId(seg.id) ==
           CharacterCreationPassType.firstPass) {
-        _generatePromptForSegment(seg.id);
+        unawaited(_generatePromptForSegment(seg.id));
       }
     }
   }
@@ -102,12 +104,14 @@ class _CharacterCreationSessionScreenState
     if (_lastAnnouncedSegmentId == segmentId) return;
     _lastAnnouncedSegmentId = segmentId;
     final charNum = CharacterCreationCycleBuilder.characterNumberForId(segmentId);
-    policy.onSegmentStart(
-      currentSeg.copyWith(
-        promptPayload: prompt,
-        label: 'Character $charNum',
+    unawaited(
+      policy.onSegmentStart(
+        currentSeg.copyWith(
+          promptPayload: prompt,
+          label: 'Character $charNum',
+        ),
+        paused: ctrl.state.isPaused,
       ),
-      paused: ctrl.state.isPaused,
     );
   }
 
@@ -124,9 +128,11 @@ class _CharacterCreationSessionScreenState
     if (_lastAnnouncedSegmentId != seg.id) {
       if (passType == CharacterCreationPassType.returnPass) {
         _lastAnnouncedSegmentId = seg.id;
-        policy.onSegmentStart(
-          seg.copyWith(label: 'Return to Character $charNum'),
-          paused: paused,
+        unawaited(
+          policy.onSegmentStart(
+            seg.copyWith(label: 'Return to Character $charNum'),
+            paused: paused,
+          ),
         );
       } else {
         // First pass: only mark as announced when the prompt is ready.
@@ -136,22 +142,24 @@ class _CharacterCreationSessionScreenState
         final prompt = _prompts[seg.id];
         if (prompt != null) {
           _lastAnnouncedSegmentId = seg.id;
-          policy.onSegmentStart(
-            seg.copyWith(
-              promptPayload: prompt,
-              label: 'Character $charNum',
+          unawaited(
+            policy.onSegmentStart(
+              seg.copyWith(
+                promptPayload: prompt,
+                label: 'Character $charNum',
+              ),
+              paused: paused,
             ),
-            paused: paused,
           );
         }
       }
     }
 
-    policy.onTick(seg, state.segmentRemaining, paused: paused);
+    unawaited(policy.onTick(seg, state.segmentRemaining, paused: paused));
   }
 
   void _handleStop() {
-    widget.ttsService?.stop();
+    unawaited(widget.ttsService?.stop());
     widget.onSessionEnd();
   }
 

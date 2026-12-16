@@ -1,6 +1,8 @@
 // ABOUTME: History tab screen showing practice stats, per-drill breakdown, and recent sessions.
 // ABOUTME: Loads data from PracticeHistoryRepository via AppServices; shows empty state when no sessions.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -28,7 +30,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     super.didChangeDependencies();
     if (!_initialized) {
       _initialized = true;
-      _loadData();
+      unawaited(_loadData());
     }
   }
 

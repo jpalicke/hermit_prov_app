@@ -1,6 +1,8 @@
 // ABOUTME: Settings screen for configuring Text-to-Speech speaking rate.
 // ABOUTME: Changes auto-save on change; no explicit save button needed.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/settings/app_preferences.dart';
@@ -19,7 +21,7 @@ class _TtsSettingsScreenState extends State<TtsSettingsScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_prefs == null) {
-      _load();
+      unawaited(_load());
     }
   }
 
@@ -65,10 +67,12 @@ class _TtsSettingsScreenState extends State<TtsSettingsScreen> {
             divisions: 7,
             label: rateLabel,
             onChanged: (v) {
-              _savePrefs(AppPreferences(
-                themePreference: prefs.themePreference,
-                ttsSpeakingRate: v,
-              ));
+              unawaited(
+                _savePrefs(AppPreferences(
+                  themePreference: prefs.themePreference,
+                  ttsSpeakingRate: v,
+                )),
+              );
             },
           ),
         ],

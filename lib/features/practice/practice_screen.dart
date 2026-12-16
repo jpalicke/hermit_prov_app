@@ -144,13 +144,17 @@ class PracticeScreen extends StatelessWidget {
 
   /// Opens the configure screen for [drillId] without starting a session.
   void _configureDrill(BuildContext context, DrillId drillId) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => _configureScreenFor(drillId)));
+    unawaited(
+      Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => _configureScreenFor(drillId))),
+    );
   }
 
   void _openTools(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const ToolsScreen()),
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const ToolsScreen()),
+      ),
     );
   }
 

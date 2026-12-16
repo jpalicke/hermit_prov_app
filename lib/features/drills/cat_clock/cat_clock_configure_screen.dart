@@ -1,6 +1,8 @@
 // ABOUTME: Configuration screen for the Cat/Clock drill.
 // ABOUTME: Lets the user adjust speaking/regroup durations and prompt category sources.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -23,7 +25,7 @@ class _CatClockConfigureScreenState extends State<CatClockConfigureScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_settings == null) {
-      _load();
+      unawaited(_load());
     }
   }
 

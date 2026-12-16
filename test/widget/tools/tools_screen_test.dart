@@ -29,7 +29,7 @@ Widget _wrapWithServices(Widget child) {
 
 void main() {
   group('Tools screen items', () {
-    testWidgets('shows all four tools', (WidgetTester tester) async {
+    testWidgets('shows all four tools', (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 
@@ -40,7 +40,7 @@ void main() {
     });
 
     testWidgets('Suggestion Generator is reachable from Tools screen',
-        (WidgetTester tester) async {
+        (tester) async {
       await tester.pumpWidget(_wrapWithServices(const ToolsScreen()));
       await tester.pumpAndSettle();
 

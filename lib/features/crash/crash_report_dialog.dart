@@ -1,6 +1,8 @@
 // ABOUTME: Dialog that prompts the user to send a crash report after an unexpected error.
 // ABOUTME: Navigates to PrivacyAboutScreen when the user wants to review data practices.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/domain/crash/crash_report.dart';
 import 'package:hermit_prov_app/domain/crash/crash_report_service.dart';
@@ -45,9 +47,11 @@ class _CrashReportDialogContent extends StatelessWidget {
         TextButton(
           onPressed: () {
             Navigator.of(context).pop();
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const PrivacyAboutScreen(),
+            unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PrivacyAboutScreen(),
+                ),
               ),
             );
           },

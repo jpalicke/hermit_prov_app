@@ -1,6 +1,8 @@
 // ABOUTME: Journal list screen showing all practice journal entries newest-first.
 // ABOUTME: Provides FAB to create new entries and tap-to-edit for existing ones.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hermit_prov_app/core/di/app_services.dart';
 import 'package:hermit_prov_app/domain/drills/drill_id.dart';
@@ -20,7 +22,7 @@ class _JournalScreenState extends State<JournalScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _loadEntries();
+    unawaited(_loadEntries());
   }
 
   Future<void> _loadEntries() async {
